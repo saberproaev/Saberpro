@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saber Pro · Primer Semestre 2027 · Areandina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:    #7fb536;
+      --verde-o:  #6a9a2c;
+      --magenta:  #e6007e;
+      --mag-cl:   #ff3d9a;
+      --naranja:  #F59C2F;
+      --negro:    #000000;
+      --gris:     #3a3a3a;
+      --gris-cl:  #f4f4f4;
+      --blanco:   #FFFFFF;
+      --sombra:   0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: #f8f8f8; color: var(--negro); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--negro); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .nav-logo { color: var(--blanco); font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .nav-logo .at { color: var(--verde); font-weight: 800; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; transition: color .2s; }
+    .nav-links a:hover { color: var(--verde); }
+
+    /* ── HERO ── */
+    .hero { background: var(--negro); padding: 76px 5% 64px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -40px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(127,181,54,0.14) 0%, transparent 65%); }
+    .hero::after  { content: ''; position: absolute; bottom: -50px; left: 8%; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(230,0,126,0.10) 0%, transparent 65%); }
+    .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .hero-badge { display: inline-block; background: var(--verde); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 4px; }
+    .hero-badge2 { display: inline-block; background: rgba(230,0,126,0.18); color: var(--mag-cl); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; padding: 5px 14px; border-radius: 4px; border: 1px solid rgba(230,0,126,0.35); }
+    .hero h1 { color: var(--blanco); font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1.08; font-weight: 800; max-width: 700px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: -0.01em; }
+    .hero h1 em { color: var(--verde); font-style: normal; }
+    .hero-sub { color: rgba(255,255,255,0.82); font-size: 1.12rem; max-width: 580px; margin-bottom: 40px; font-weight: 300; line-height: 1.75; }
+    .hero-dates { display: flex; gap: 12px; flex-wrap: wrap; }
+    .date-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 10px 20px; color: #fff; }
+    .date-chip .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--verde); font-weight: 600; }
+    .date-chip .val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+
+    /* ── ALERTA PUNTAJE ── */
+    .alerta-puntaje { background: var(--blanco); border-bottom: 3px solid var(--gris-cl); padding: 28px 5%; }
+    .alerta-inner { display: flex; gap: 20px; align-items: flex-start; max-width: 960px; background: #fff8e1; border: 1px solid #f0d080; border-left: 5px solid var(--naranja); border-radius: 4px; padding: 22px 26px; }
+    .alerta-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+    .alerta-body h3 { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #7a5000; margin-bottom: 10px; }
+    .alerta-body p { font-size: 1rem; color: #4a3200; font-weight: 300; line-height: 1.75; margin-bottom: 8px; }
+    .alerta-body p:last-child { margin-bottom: 0; }
+    .puntaje-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+    .puntaje-chip { background: var(--negro); color: #fff; border-radius: 6px; padding: 12px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 180px; }
+    .puntaje-chip .tipo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); font-weight: 600; }
+    .puntaje-chip .num { font-size: 2.2rem; font-weight: 800; color: var(--verde); line-height: 1; }
+    .puntaje-chip .desc { font-size: 0.72rem; color: rgba(255,255,255,0.55); font-weight: 300; }
+    .acuerdo-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--verde-o); font-size: 0.82rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--verde-o); padding-bottom: 1px; transition: color .2s; }
+    .acuerdo-link:hover { color: var(--verde); }
+
+/* ── ALERTA FORMULARIO CERRADO ── */
+    .alerta-formulario-cerrado { margin-top: 22px; background: #fff0d6; border: 1px solid #e8a020; border-left: 6px solid var(--naranja); border-radius: 6px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .afc-header { display: flex; align-items: flex-start; gap: 10px; }
+    .afc-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .afc-titulo { font-size: 1.05rem; font-weight: 900; color: #000000; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.45; border-bottom: 3px solid var(--naranja); padding-bottom: 4px; display: inline; }
+    .afc-texto { font-size: 1rem; color: #000000; font-weight: 500; line-height: 1.8; }
+    .afc-texto strong { color: #000; font-weight: 800; }
+    .afc-datos { background: #fff; border: 1px solid #f0d080; border-radius: 4px; padding: 16px 18px; }
+    .afc-datos-titulo { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--verde-o); margin-bottom: 12px; }
+    .afc-lista { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .afc-lista > li { font-size: 0.97rem; color: #2a2a2a; font-weight: 400; padding-left: 18px; position: relative; line-height: 1.65; }
+    .afc-lista > li::before { content: '→'; position: absolute; left: 0; color: var(--verde); font-weight: 800; font-size: 0.9rem; }
+    .afc-programas { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; padding-left: 4px; }
+    .afc-programas li { font-size: 0.92rem; color: #3a3a3a; font-weight: 400; display: flex; gap: 8px; }
+    .afc-programas li::before { display: none; }
+    .afc-letra { color: var(--naranja); font-weight: 800; flex-shrink: 0; }
+    .afc-footer { display: flex; gap: 10px; align-items: flex-start; background: #eaf5d5; border: 1px solid #c5dfa0; border-radius: 4px; padding: 12px 16px; }
+    .afc-footer span { font-size: 1rem; flex-shrink: 0; }
+    .afc-footer p { font-size: 0.95rem; color: #2d4a0a; font-weight: 300; line-height: 1.65; }
+    .afc-footer strong { color: #1a2e05; font-weight: 700; }
+    .afc-email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--negro); border-radius: 6px; padding: 12px 16px; }
+    .afc-email-txt { color: #fff; font-size: 0.92rem; font-weight: 600; flex: 1; }
+    .btn-copy-afc { background: var(--naranja); color: #fff; border: none; border-radius: 4px; padding: 7px 16px; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em; transition: background .2s; font-family: 'Montserrat', sans-serif; flex-shrink: 0; }
+    .btn-copy-afc:hover { background: #c87f0a; }
+
+
+    /* ── PRERREGISTRO ── */
+    .prerreg { background: var(--blanco); padding: 4px 5% 36px; }
+    .prerreg-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; max-width: 960px; }
+    .prerreg-card { background: #eaf5d5; border: 1px solid #c5dfa0; border-left: 6px solid var(--verde); border-radius: 4px; padding: 22px 24px; }
+    .prerreg-card.aviso { background: #fff0d6; border-color: #e8a020; border-left-color: var(--naranja); }
+    .prerreg-card h3 { font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #000; margin-bottom: 12px; }
+    .prerreg-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .prerreg-card li { font-size: 1rem; color: #1a1a1a; font-weight: 400; line-height: 1.65; padding-left: 24px; position: relative; }
+    .prerreg-card li::before { content: '✔'; position: absolute; left: 0; color: var(--verde-o); font-weight: 800; }
+    .prerreg-card p { font-size: 1rem; color: #1a0f00; font-weight: 400; line-height: 1.7; margin-bottom: 8px; }
+    .prerreg-card p:last-child { margin-bottom: 0; }
+    .prerreg-card strong { font-weight: 800; color: #000; }
+    @media (max-width: 640px) { .prerreg-inner { grid-template-columns: 1fr; } }
+
+    /* ── SECTION BASE ── */
+    section { padding: 60px 5%; }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--negro); margin-bottom: 6px; text-transform: uppercase; letter-spacing: -0.01em; }
+    .section-title span { color: var(--verde); }
+    .section-title .mag { color: var(--magenta); }
+    .section-sub { color: var(--gris); font-size: 1.05rem; margin-bottom: 36px; font-weight: 300; line-height: 1.65; }
+
+    /* ── PASO A PASO ── */
+    .pasos-section { background: var(--blanco); }
+    .pasos-list { display: flex; flex-direction: column; gap: 0; max-width: 860px; }
+    .paso-item { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--gris-cl); position: relative; }
+    .paso-item:last-child { border-bottom: none; }
+    .paso-num { width: 48px; height: 48px; border-radius: 50%; background: var(--negro); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+    .paso-item:nth-child(2) .paso-num { background: var(--verde); }
+    .paso-item:nth-child(3) .paso-num { background: var(--magenta); }
+    .paso-item:nth-child(4) .paso-num { background: var(--naranja); }
+    .paso-item:nth-child(5) .paso-num { background: var(--verde-o); }
+    .paso-content h3 { font-size: 1.05rem; font-weight: 800; color: var(--negro); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .paso-content p { font-size: 0.98rem; color: var(--gris); line-height: 1.7; font-weight: 300; }
+    .paso-content p strong { color: var(--negro); font-weight: 700; }
+    .paso-content ul { margin: 10px 0 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .paso-content ul li { font-size: 0.95rem; color: var(--gris); font-weight: 300; padding-left: 18px; position: relative; line-height: 1.6; }
+    .paso-content ul li::before { content: '→'; position: absolute; left: 0; color: var(--verde); font-weight: 700; }
+    .paso-content ul li strong { color: var(--negro); font-weight: 600; }
+    .tag-aviso { display: inline-block; background: #fce4f2; color: var(--magenta); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
+    .tag-ok { background: #eaf5d5; color: var(--verde-o); }
+    .btn-formulario { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; background: var(--magenta); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 700; padding: 12px 22px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; transition: background .2s, transform .2s; }
+    .btn-formulario:hover { background: var(--mag-cl); transform: translateY(-1px); }
+    .btn-formulario.disabled { background: var(--gris); cursor: not-allowed; opacity: 0.6; pointer-events: none; }
+    .placeholder-note { font-size: 0.8rem; color: var(--gris); margin-top: 8px; font-style: italic; }
+
+    /* ── CRONOGRAMA ── */
+    .crono-section { background: var(--gris-cl); }
+    .crono-grid { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+    .crono-item { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 18px; background: var(--blanco); border-radius: 6px; padding: 16px 22px; box-shadow: var(--sombra); border-left: 4px solid var(--verde); transition: transform .2s; }
+    .crono-item:hover { transform: translateX(4px); }
+    .crono-item:nth-child(2) { border-left-color: var(--verde); }
+    .crono-item:nth-child(3) { border-left-color: var(--naranja); }
+    .crono-item:nth-child(4) { border-left-color: var(--naranja); }
+    .crono-item:nth-child(5) { border-left-color: var(--gris); }
+    .crono-item:nth-child(6) { border-left-color: var(--gris); }
+    .crono-item.destacado { border-left-color: var(--magenta); background: #fff0f8; }
+    .crono-item.resultado { border-left-color: var(--verde-o); }
+    .crono-icon { font-size: 1.4rem; text-align: center; }
+    .crono-body h4 { font-size: 0.92rem; font-weight: 700; color: var(--negro); margin-bottom: 2px; }
+    .crono-body p { font-size: 0.82rem; color: var(--gris); font-weight: 300; }
+    .crono-fecha { text-align: right; flex-shrink: 0; }
+    .crono-fecha .fecha-inicio { font-size: 0.88rem; font-weight: 700; color: var(--negro); white-space: nowrap; }
+    .crono-fecha .fecha-fin { font-size: 0.76rem; color: var(--gris); font-weight: 300; white-space: nowrap; }
+    .crono-badge { display: inline-block; background: var(--magenta); color: #fff; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 3px; margin-top: 4px; }
+    .crono-disclaimer { margin-top: 16px; font-size: 0.82rem; color: var(--gris); font-style: italic; display: flex; align-items: center; gap: 6px; }
+    .btn-pdf { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; background: var(--negro); color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 10px 20px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; transition: background .2s; }
+    .btn-pdf:hover { background: var(--verde); }
+
+    /* ── INCENTIVOS ── */
+    .incentivos-section { background: var(--negro); }
+    .incentivos-section .section-title { color: var(--blanco); }
+    .incentivos-section .section-sub { color: rgba(255,255,255,0.65); }
+    .incentivos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1000px; }
+    .incentivo-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 6px; padding: 26px 22px; border-top: 4px solid var(--verde); }
+    .incentivo-card:nth-child(2) { border-top-color: var(--naranja); }
+    .incentivo-card:nth-child(3) { border-top-color: var(--magenta); }
+    .incentivo-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .incentivo-card h3 { font-size: 1rem; font-weight: 800; color: var(--blanco); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .incentivo-card p { font-size: 0.92rem; color: rgba(255,255,255,0.72); font-weight: 300; line-height: 1.65; }
+    .acuerdo-btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; background: rgba(127,181,54,0.15); color: var(--verde); border: 1px solid rgba(127,181,54,0.35); text-decoration: none; font-size: 0.8rem; font-weight: 700; padding: 10px 18px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; transition: background .2s; }
+    .acuerdo-btn:hover { background: rgba(127,181,54,0.28); }
+
+    /* ── CONTACTO ── */
+    .contacto-section { background: var(--blanco); }
+    .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 700px; }
+    .contacto-card { background: var(--negro); border-radius: 4px; padding: 28px; border-left: 5px solid var(--verde); }
+    .contacto-card:nth-child(2) { border-left-color: var(--magenta); }
+    .contacto-card .cargo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--verde); font-weight: 700; margin-bottom: 6px; }
+    .contacto-card:nth-child(2) .cargo { color: var(--mag-cl); }
+    .contacto-card h3 { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 4px; text-transform: uppercase; }
+    .contacto-card .rol { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 300; margin-bottom: 14px; }
+    .email-display { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 10px 14px; }
+    .email-address { color: #fff; font-size: 0.85rem; font-weight: 600; flex: 1; word-break: break-all; }
+    .btn-copy { background: var(--verde); color: #fff; border: none; border-radius: 4px; padding: 6px 14px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em; transition: background .2s; font-family: 'Montserrat', sans-serif; flex-shrink: 0; }
+    .btn-copy:hover { background: var(--verde-o); }
+    .btn-copy.copied { background: var(--magenta); }
+    .contacto-card:nth-child(2) .btn-copy { background: var(--magenta); }
+    .contacto-card:nth-child(2) .btn-copy:hover { background: var(--mag-cl); }
+
+    /* ── FOOTER ── */
+    footer { background: #111; color: rgba(255,255,255,0.35); text-align: center; font-size: 0.73rem; padding: 20px 5%; border-top: 3px solid var(--verde); }
+    footer span { color: var(--verde); }
+
+    /* ── ANIMACIONES ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { animation: fadeUp .55s ease both .05s; }
+    .hero h1      { animation: fadeUp .55s ease both .15s; }
+    .hero-sub     { animation: fadeUp .55s ease both .25s; }
+    .hero-dates   { animation: fadeUp .55s ease both .35s; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .crono-item { grid-template-columns: 30px 1fr; }
+      .crono-fecha { display: none; }
+      .puntaje-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="at">AREANDINA</span>
+    <span style="color:rgba(255,255,255,0.3)">|</span>
+    <span>Saber Pro · TyT</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#requisito">Requisito</a></li>
+    <li><a href="#pasos">Proceso</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#incentivos">Incentivos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-badge">📢 Primer Semestre 2027</span>
+    <span class="hero-badge2">🗓 Examen: 23 Mayo 2027</span>
+  </div>
+  <h1>Examen de Estado<br/><em>Saber Pro · TyT</em></h1>
+  <p class="hero-sub">
+    Administración de Empresas · Modalidad Virtual.<br/>
+    Conoce el proceso, el cronograma oficial del ICFES y los requisitos para presentar tu examen de Estado en el primer semestre de 2027.
+  </p>
+  <div class="hero-dates">
+    <div class="date-chip">
+      <div class="lbl">Cierre preinscripción mediante formulario</div>
+      <div class="val">28 de diciembre 2026</div>
+    </div>
+    <div class="date-chip">
+      <div class="lbl">Registro y pago ordinario ICFES</div>
+      <div class="val">12 Ene – 12 Feb 2027</div>
+    </div>
+    <div class="date-chip">
+      <div class="lbl">Registro y pago extraordinario ICFES</div>
+      <div class="val">15 – 26 Feb 2027</div>
+    </div>
+
+    <div class="date-chip">
+      <div class="lbl">Aplicación del examen</div>
+      <div class="val">23 Mayo 2027</div>
+    </div>
+    <div class="date-chip">
+      <div class="lbl">Resultados individuales</div>
+      <div class="val">27 Agosto 2027</div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUISITO DE PUNTAJE -->
+<div class="alerta-puntaje" id="requisito">
+  <div class="alerta-inner">
+    <div class="alerta-icon">📋</div>
+    <div class="alerta-body">
+      <h3>⚠️ Requisito de grado — Acuerdo No. 30 (agosto 2024)</h3>
+      <p>Para optar al título académico, el estudiante debe haber presentado el examen de calidad del ICFES y obtener <strong>como mínimo</strong> los siguientes puntajes globales:</p>
+      <div class="puntaje-grid">
+        <div class="puntaje-chip">
+          <span class="tipo">Saber Pro</span>
+          <span class="num">125</span>
+          <span class="desc">puntos en puntaje global</span>
+        </div>
+        <div class="puntaje-chip">
+          <span class="tipo">Saber TyT</span>
+          <span class="num">85</span>
+          <span class="desc">puntos en puntaje global</span>
+        </div>
+      </div>
+      <p style="margin-top:14px;">El puntaje mínimo exigido <strong>no aplica</strong> para quienes presentaron el examen antes del año 2025. Los estudiantes deben inscribirse al aprobar el <strong>75% de su plan de estudios</strong>.</p>
+      <a href="https://cms.areandina.edu.co/uploads/Acuerdo_30_de_23_de_agosto_de_2024_0_fd3b0213b4.pdf?_gl=1*9mlqae*_gcl_aw*R0NMLjE3OTA4NjUyMjUuQ2p3S0NBandpZmpWQmhCS0Vpd0FZeDRLOUtrWGtabFRMTWZSQXhUcWtCZm92ZzFzcHQyOUJmdldKdGtOX2NTbTR1NFJYZzNhVnBNT3VSb0NXNG9RQXZEX0J3RQ..*_gcl_au*MTgxNTQ5ODc1Ny4xNzkyNjc4Mjky*_ga*Mzk4NDE4Nzc3LjE3OTU5NjkyODY.*_ga_WFWLPGQ1Q7*czE3OTU5ODQ4MzMkbzI2NSRnMSR0MTc5NTk4NDg3MiRqMjEkbDAkaDE3Nzc1MDIxNw..*_fplc*ZGFwREhIa28wMCUyQjllRlRySUJjT0YyUUo1Z2MwaWxQYmFTbHlRQ2hvdCUyQkUlMkJjaVk0SSUyRiUyQkVvZVQ0Q2E4TGk0Q0k1NjZzUTk0RkdyUUVFNlZMNksxYkdLS1U3R2ZFcXh4S0FRcVRmbmpMUUpaOWs5bm15alI1QTlYbWVYRHhmZyUzRCUzRA.." target="_blank" class="acuerdo-link">📄 Ver Acuerdo No. 30 completo →</a>
+      <br>
+      <a href="https://cms.areandina.edu.co/uploads/Acuerdo_9_de_23_de_febrero_de_2026_del_Consejo_Superior_de_la_Fundacion_Universitaria_del_area_Andina_ca2d39e79c.pdf?_gl=1*m8pcg6*_gcl_aw*R0NMLjE3OTA4NjUyMjUuQ2p3S0NBandpZmpWQmhCS0Vpd0FZeDRLOUtrWGtabFRMTWZSQXhUcWtCZm92ZzFzcHQyOUJmdldKdGtOX2NTbTR1NFJYZzNhVnBNT3VSb0NXNG9RQXZEX0J3RQ..*_gcl_au*MTgxNTQ5ODc1Ny4xNzkyNjc4Mjky*_ga*Mzk4NDE4Nzc3LjE3OTU5NjkyODY.*_ga_WFWLPGQ1Q7*czE3OTU5ODQ4MzMkbzI2NSRnMSR0MTc5NTk4NDkwMyRqNTkkbDAkaDE3Nzc1MDIxNw..*_fplc*ZGFwREhIa28wMCUyQjllRlRySUJjT0YyUUo1Z2MwaWxQYmFTbHlRQ2hvdCUyQkUlMkJjaVk0SSUyRiUyQkVvZVQ0Q2E4TGk0Q0k1NjZzUTk0RkdyUUVFNlZMNksxYkdLS1U3R2ZFcXh4S0FRcVRmbmpMUUpaOWs5bm15alI1QTlYbWVYRHhmZyUzRCUzRA.." target="_blank" class="acuerdo-link">📄 Vigencia de transitoriedad: Acuerdo 9 del 23 de febrero de 2026 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRERREGISTRO -->
+<div class="prerreg" id="prerregistro">
+  <div class="prerreg-inner">
+    <div class="prerreg-card">
+      <h3>👥 ¿Quiénes deben realizar el prerregistro?</h3>
+      <ul>
+        <li>Estudiantes con el <strong>75% o más</strong> de cumplimiento del plan de estudios.</li>
+        <li>Estudiantes que <strong>no lograron el puntaje mínimo</strong> en la presentación del 2026-1.</li>
+      </ul>
+    </div>
+    <div class="prerreg-card aviso">
+      <h3>📢 Importante</h3>
+      <p>Resultados del examen 2026-2: <strong>19 de febrero de 2027</strong>.</p>
+      <p>Si no alcanzas el puntaje mínimo, podrás registrarte en el periodo extraordinario hasta el <strong>26 de febrero de 2027</strong>, asumiendo el costo adicional.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PASO A PASO -->
+<section class="pasos-section" id="pasos">
+  <div class="section-title">Paso a paso del <span>proceso</span></div>
+  <div class="section-sub">Sigue este orden para garantizar tu inscripción correctamente al examen.</div>
+  <div class="pasos-list">
+
+    <div class="paso-item">
+      <div class="paso-num">1</div>
+      <div class="paso-content">
+        <h3>Identifica qué examen debes presentar</h3>
+        <p>Se debe realizar <strong>un examen por cada ciclo propedéutico</strong>. Si deseas graduarte de los 3 ciclos, debes presentar 3 pruebas. El ICFES permite postularse a <strong>una sola prueba por semestre</strong>.</p>
+        <ul>
+          <li><strong>Técnico en Procesos Administrativos</strong> → Saber TyT</li>
+          <li><strong>Tecnología en Gestión de la Calidad</strong> → Saber TyT</li>
+          <li><strong>Profesional en Administración de Empresas</strong> → Saber Pro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="paso-item">
+      <div class="paso-num">2</div>
+      <div class="paso-content">
+        <span class="tag-aviso">🎯 Primero hacer esto</span>
+        <h3>Verifica tu avance en el plan de estudios</h3>
+        <p>Debes tener aprobado al menos el <strong>75% de tu plan de estudios</strong> para poder inscribirte. Puedes verificarlo en tu portal académico o contactando al programa.</p>
+        <p style="margin-top:10px;">El programa recomienda presentar el examen en <strong>7° u 8° semestre</strong> para garantizar cumplir este requisito de grado oportunamente.</p>
+      </div>
+    </div>
+
+    <div class="paso-item">
+      <div class="paso-num">3</div>
+      <div class="paso-content">
+        <span class="tag-aviso">⚠️ Importante</span>
+        <h3>Realiza la preinscripción interna con el programa</h3>
+        <p><strong>No te inscribas directamente al ICFES de manera individual.</strong> Debes primero registrarte a través del formulario interno del programa, para que te asignemos las competencias específicas correspondientes a tu ciclo académico.</p>
+        <a href="https://forms.gle/a5x9tpHYAkwvV3T1A" target="_blank" class="btn-formulario">📝 Diligenciar formulario de preinscripción</a>
+      </div>
+    </div>
+
+    <!-- BLOQUE FORMULARIO CERRADO -->
+        <!-- <div class="alerta-formulario-cerrado">
+          <div class="afc-header">
+            <p class="afc-titulo"><span class="afc-icon">⚠️</span><strong>¿No alcanzaste a realizar la preinscripción mediante el formulario?</strong></p>
+          </div>
+          <p class="afc-texto">Si deseas participar en la convocatoria actual para presentar las pruebas Saber, ten en cuenta que la etapa de inscripción y pago ordinario <strong>finaliza el 12 de febrero de 2027</strong>. Por ello, es fundamental que confirmes a la mayor brevedad la siguiente información al correo <strong>admvirtual-saberpro@areandina.edu.co</strong> para poder incluirte en el proceso de preinscripción institucional. Deberás esperar respuesta con los pasos siguientes.</p>
+          <div class="afc-datos">
+            <p class="afc-datos-titulo">📋 Información requerida:</p>
+            <ul class="afc-lista">
+              <li>Nombre completo</li>
+              <li>Tipo de documento</li>
+              <li>Número de documento</li>
+              <li>País donde presentarás el examen</li>
+              <li>Fecha de nacimiento (dd-mm-aaaa)</li>
+              <li>
+                Programa académico para el que presentarás el examen <em>(elige solo uno — el ICFES solo permite un examen por convocatoria)</em>:
+                <ul class="afc-programas">
+                  <li><span class="afc-letra">a)</span> Técnico Profesional en Procesos Administrativos</li>
+                  <li><span class="afc-letra">b)</span> Tecnología en Gestión de la Calidad</li>
+                  <li><span class="afc-letra">c)</span> Profesional en Administración de Empresas</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="afc-footer">
+            <span>📌</span>
+            <p><strong>Importante:</strong> Una vez envíes esta información, te estaremos contactando con las instrucciones siguientes para continuar con el proceso.</p>
+          </div>
+          <div class="afc-email-row">
+            <span class="afc-email-txt">✉️ admvirtual-saberpro@areandina.edu.co</span>
+            <button class="btn-copy-afc" onclick="navigator.clipboard.writeText('admvirtual-saberpro@areandina.edu.co').then(()=>{this.textContent='✔ Copiado';setTimeout(()=>{this.textContent='Copiar correo'},2000)})">Copiar correo</button>
+          </div>
+        </div> -->
+
+    <div class="paso-item">
+      <div class="paso-num">4</div>
+      <div class="paso-content">
+        <span class="tag-aviso tag-ok">✅ Después de la preinscripción</span>
+        <h3>Registro y pago ante el ICFES</h3>
+        <p>Una vez realices la preinscripción interna, recibirás en tu correo institucional las instrucciones para completar el <strong>registro ordinario y pago directamente en la plataforma del ICFES</strong> (sistema PRISMA).</p>
+        <ul>
+          <li>Registro ordinario: <strong>12 de enero al 12 de febrero de 2027</strong></li>
+          <li>Registro extraordinario: <strong>15 al 26 de febrero de 2027</strong> (con costo adicional)</li>
+        </ul>
+        <div style="margin-top:18px;">
+          <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--negro); margin-bottom:10px;">💳 Tarifas de inscripción 2026 — Saber Pro y Saber TyT</p>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+              <thead>
+                <tr style="background:var(--negro); color:#fff;">
+                  <th style="padding:9px 12px; text-align:left; font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; border-radius:0;">Modalidad / Tipo de pago</th>
+                  <th style="padding:9px 12px; text-align:center; font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--verde);">Ordinario</th>
+                  <th style="padding:9px 12px; text-align:center; font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--naranja);">Extraordinario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f9f9f9; border-bottom:1px solid #eee;">
+                  <td style="padding:8px 12px; color:var(--gris); font-weight:600;">Presentación Nacional · Privadas Rango I <span style="font-size:0.75rem; color:#999;">(hasta $2.730.000/sem.)</span></td>
+                  <td style="padding:8px 12px; text-align:center; font-weight:700; color:var(--negro);">$132.000</td>
+                  <td style="padding:8px 12px; text-align:center; font-weight:700; color:var(--negro);">$198.000</td>
+                </tr>
+                <tr style="background:#fff5e0; border-bottom:1px solid #eee;">
+                  <td style="padding:8px 12px; color:var(--gris); font-weight:600;">🌎 Presentación en el <strong>exterior</strong></td>
+                  <td style="padding:8px 12px; text-align:center; font-weight:700; color:var(--negro);">$658.000</td>
+                  <td style="padding:8px 12px; text-align:center; font-weight:700; color:var(--negro);">$988.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.76rem; color:var(--gris); margin-top:8px; font-style:italic;">⚠️ Tarifas según Resolución No. 000566 del 23 de noviembre de 2026 (ICFES). El rango aplicable depende del valor de tu matrícula semestral. Sujeto a modificaciones.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="paso-item">
+      <div class="paso-num">5</div>
+      <div class="paso-content">
+        <h3>Presenta el examen y consulta resultados</h3>
+        <p>La <strong>citación</strong> se publicará el <strong>7 de mayo de 2027</strong>. El examen se aplica el <strong>23 de mayo de 2027</strong>. El certificado de presentación estará disponible el <strong>11 de junio de 2027</strong> y los resultados individuales el <strong>27 de agosto de 2027</strong> en la página del ICFES.</p>
+        <a href="https://resultadossaberpro.icfes.gov.co/login" target="_blank" class="btn-formulario">📝 consulta resultados</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="crono-section" id="cronograma">
+  <div class="section-title">Cronograma <span>oficial ICFES</span></div>
+  <div class="section-sub">Calendario Saber Pro y Saber TyT — Primer semestre 2027. Fechas sujetas a modificaciones por parte del ICFES.</div>
+
+  <div class="crono-grid">
+    <div class="crono-item">
+      <div class="crono-icon">🏛️</div>
+      <div class="crono-body">
+        <h4>Pre-registro por parte de la institución</h4>
+        <p>Las instituciones de educación superior pre-registran a sus estudiantes ante el ICFES</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">7 Diciembre 2026</div>
+        <div class="fecha-fin">hasta 12 Febrero 2027</div>
+      </div>
+    </div>
+
+    <div class="crono-item">
+      <div class="crono-icon">📝</div>
+      <div class="crono-body">
+        <h4>Registro ordinario y recaudo</h4>
+        <p>Inscripción y pago en plataforma ICFES</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">12 Enero 2027</div>
+        <div class="fecha-fin">hasta 12 Febrero 2027</div>
+      </div>
+    </div>
+
+    <div class="crono-item">
+      <div class="crono-icon">⏰</div>
+      <div class="crono-body">
+        <h4>Registro extraordinario y recaudo</h4>
+        <p>Inscripción tardía con costo adicional</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">15 Febrero 2027</div>
+        <div class="fecha-fin">hasta 26 Febrero 2027</div>
+      </div>
+    </div>
+
+    <div class="crono-item">
+      <div class="crono-icon">📬</div>
+      <div class="crono-body">
+        <h4>Solicitudes de inscripción</h4>
+        <p>Correcciones y solicitudes sobre el proceso de registro</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">12 Enero 2027</div>
+        <div class="fecha-fin">hasta 5 Marzo 2027</div>
+      </div>
+    </div>
+
+    <div class="crono-item">
+      <div class="crono-icon">🗺️</div>
+      <div class="crono-body">
+        <h4>Publicación de citaciones</h4>
+        <p>Sede, hora y salón asignado para el examen</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">7 Mayo 2027</div>
+        <div class="fecha-fin">—</div>
+      </div>
+    </div>
+
+    <div class="crono-item">
+      <div class="crono-icon">📋</div>
+      <div class="crono-body">
+        <h4>Solicitudes sobre la citación</h4>
+        <p>Período para realizar reclamaciones sobre la asignación</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">10 Mayo 2027</div>
+        <div class="fecha-fin">hasta 14 Mayo 2027</div>
+      </div>
+    </div>
+
+    <div class="crono-item destacado">
+      <div class="crono-icon">🎓</div>
+      <div class="crono-body">
+        <h4>Aplicación del examen</h4>
+        <p>Día de presentación de Saber Pro y Saber TyT</p>
+        <span class="crono-badge">Fecha clave</span>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio" style="color:var(--magenta); font-size:1rem;">Dom. 23 Mayo 2027</div>
+        <div class="fecha-fin">—</div>
+      </div>
+    </div>
+
+    <div class="crono-item resultado">
+      <div class="crono-icon">📜</div>
+      <div class="crono-body">
+        <h4>Certificados de presentación</h4>
+        <p>Disponibles en la plataforma ICFES</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">11 Junio 2027</div>
+        <div class="fecha-fin">—</div>
+      </div>
+    </div>
+
+    <div class="crono-item resultado">
+      <div class="crono-icon">📊</div>
+      <div class="crono-body">
+        <h4>Publicación de resultados individuales</h4>
+        <p>Disponibles en la página web del ICFES. Solicitudes sobre resultados: dentro de los 2 meses siguientes a su publicación</p>
+      </div>
+      <div class="crono-fecha">
+        <div class="fecha-inicio">27 Agosto 2027</div>
+        <div class="fecha-fin">—</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="crono-disclaimer">⚠️ Fechas tomadas del calendario oficial publicado por el ICFES (versión V1 del 10 de noviembre de 2026). Sujetas a modificaciones.</p>
+  <a href="https://www.icfes.gov.co/wp-content/uploads/2026/11/V1_2027_CalendarioTyT1erSem.pdf" target="_blank" class="btn-pdf">📄 Descargar calendario oficial ICFES</a>
+</section>
+
+<!-- INCENTIVOS -->
+<section class="incentivos-section" id="incentivos">
+  <div class="section-title">Incentivos por <span>puntaje sobresaliente</span></div>
+  <div class="section-sub">Obtener un buen resultado en Saber Pro no solo es un requisito de grado — puede darte beneficios concretos y significativos. Conoce lo que establece el <strong style="color:var(--verde);">Acuerdo 014 del 08 de mayo de 2025.</strong></div>
+
+  <!-- INCENTIVO ESTRELLA: Exoneración opción de grado -->
+  <div style="background: linear-gradient(135deg, rgba(127,181,54,0.18) 0%, rgba(127,181,54,0.06) 100%); border: 1.5px solid rgba(127,181,54,0.45); border-left: 6px solid var(--verde); border-radius: 8px; padding: 28px 30px; max-width: 820px; margin-bottom: 24px; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-20px; right:-20px; font-size:6rem; opacity:0.07; line-height:1;">🎓</div>
+    <div style="display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--verde); margin-bottom:6px;">⭐ Incentivo principal</div>
+        <h3 style="color:var(--blanco); font-size:1.15rem; font-weight:800; text-transform:uppercase; letter-spacing:0.02em; margin-bottom:10px;">Exoneración de la opción de grado</h3>
+        <p style="color:rgba(255,255,255,0.80); font-size:0.94rem; font-weight:300; line-height:1.7; margin-bottom:12px;">Si obtienes un puntaje <strong style="color:var(--verde);">igual o superior a 180 puntos</strong> en el examen Saber Pro, quedarás <strong style="color:#fff;">exonerado de cursar o realizar la opción de grado</strong>, conforme a las disposiciones del Acuerdo 014 de 2025. Esto representa un ahorro directo en tiempo y dinero al evitar el trabajo de grado, monografía u otra modalidad equivalente.</p>
+        <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(127,181,54,0.2); border:1px solid rgba(127,181,54,0.4); border-radius:6px; padding:10px 16px;">
+          <span style="font-size:1.8rem; font-weight:800; color:var(--verde); line-height:1;">180+</span>
+          <span style="font-size:0.78rem; color:rgba(255,255,255,0.75); font-weight:400; line-height:1.4;">puntos globales<br/>en Saber Pro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Otros incentivos -->
+  <div class="incentivos-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 680px;">
+    <div class="incentivo-card">
+      <div class="incentivo-icon">💰</div>
+      <h3>Beneficio económico en matrícula</h3>
+      <p>Los estudiantes con puntajes sobresalientes en Saber Pro o Saber TyT pueden acceder a <strong style="color:var(--verde);">descuentos en el valor de matrícula</strong> para el período siguiente, según los rangos de puntaje definidos en el Acuerdo 014 de 2025.</p>
+    </div>
+    <div class="incentivo-card">
+      <div class="incentivo-icon">🏅</div>
+      <h3>Reconocimiento institucional</h3>
+      <p>Los mejores resultados son reconocidos formalmente por Areandina mediante <strong style="color:var(--naranja);">mención de honor y diploma</strong>, publicados en los canales institucionales como distinción al mérito académico.</p>
+    </div>
+  </div>
+  <a href="https://cms.areandina.edu.co/uploads/Acuerdo_14_de_8_de_mayo_de_2025_del_Consejo_Superior_de_la_Fundacion_Universitaria_del_Area_Andina_Firmado_6e90a47c16.pdf?_gl=1*1v42pkq*_gcl_aw*R0NMLjE3OTA4NjUyMjUuQ2p3S0NBandpZmpWQmhCS0Vpd0FZeDRLOUtrWGtabFRMTWZSQXhUcWtCZm92ZzFzcHQyOUJmdldKdGtOX2NTbTR1NFJYZzNhVnBNT3VSb0NXNG9RQXZEX0J3RQ..*_gcl_au*MTgxNTQ5ODc1Ny4xNzkyNjc4Mjky*_ga*Mzk4NDE4Nzc3LjE3OTU5NjkyODY.*_ga_WFWLPGQ1Q7*czE3OTU5ODc1OTYkbzI2NiRnMCR0MTc5NTk4NzU5OSRqNTckbDAkaDE5NzA2MzQ5MTc.*_fplc*ZGFwREhIa28wMCUyQjllRlRySUJjT0YyUUo1Z2MwaWxQYmFTbHlRQ2hvdCUyQkUlMkJjaVk0SSUyRiUyQkVvZVQ0Q2E4TGk0Q0k1NjZzUTk0RkdyUUVFNlZMNksxYkdLS1U3R2ZFcXh4S0FRcVRmbmpMUUpaOWs5bm15alI1QTlYbWVYRHhmZyUzRCUzRA.." target="_blank" class="acuerdo-btn">📄 Ver Acuerdo 014 del 08 de mayo de 2025 completo →</a>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto-section" id="contacto">
+  <div class="section-title">¿Tienes <span>dudas</span>?</div>
+  <div class="section-sub">Escríbele directamente al equipo del programa.</div>
+  <div class="contacto-grid">
+
+    <div class="contacto-card">
+      <div class="cargo">Coordinador Académico</div>
+      <h3>Elías Gómez Romero</h3>
+      <div class="rol">Coordinación Académica · Admon. Empresas Virtual</div>
+      <div class="email-display">
+        <span class="email-address">✉️ cgomez118@areandina.edu.co</span>
+        <button class="btn-copy" onclick="navigator.clipboard.writeText('cgomez118@areandina.edu.co').then(()=>{this.textContent='✔ Copiado';this.classList.add('copied');setTimeout(()=>{this.textContent='Copiar';this.classList.remove('copied')},2000)})">Copiar</button>
+      </div>
+    </div>
+
+    <div class="contacto-card">
+      <div class="cargo">Auxiliar Administrativo</div>
+      <h3>Juan Camilo Luna</h3>
+      <div class="rol">Apoyo administrativo · Admon. Empresas Virtual</div>
+      <div class="email-display">
+        <span class="email-address">✉️ jluna41@areandina.edu.co</span>
+        <button class="btn-copy" onclick="navigator.clipboard.writeText('jluna41@areandina.edu.co').then(()=>{this.textContent='✔ Copiado';this.classList.add('copied');setTimeout(()=>{this.textContent='Copiar';this.classList.remove('copied')},2000)})">Copiar</button>
+      </div>
+    </div>
+
+  </div>
+  <div style="margin-top:24px; background:var(--negro); border-radius:4px; padding:20px 26px; border-left:5px solid var(--verde); max-width:700px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+    <div style="flex:1; min-width:200px;">
+      <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--verde); font-weight:700; margin-bottom:4px;">📬 Correo directo para inquietudes</div>
+      <div style="color:#fff; font-size:0.95rem; font-weight:600;">admvirtual-saberpro@areandina.edu.co</div>
+    </div>
+    <button class="btn-copy" style="flex-shrink:0;" onclick="navigator.clipboard.writeText('admvirtual-saberpro@areandina.edu.co').then(()=>{this.textContent='✔ Copiado';this.classList.add('copied');setTimeout(()=>{this.textContent='Copiar';this.classList.remove('copied')},2000)})">Copiar</button>
+  </div></section>
+
+<!-- FOOTER -->
+<footer>
+  <spa
